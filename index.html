@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Palo Sebo Game</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      text-align: center;
+      background-color: #f0f8ff;
+    }
+    #gameArea {
+      position: relative;
+      width: 200px;
+      height: 500px;
+      margin: 50px auto;
+      background-color: #c2b280;
+      border: 5px solid #8b5a2b;
+      border-radius: 10px;
+    }
+    #pole {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 100%;
+      background-color: #deb887;
+    }
+    #climber {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 30px;
+      height: 30px;
+      background-color: #4682b4;
+      border-radius: 50%;
+    }
+    #towel {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 40px;
+      height: 20px;
+      background-color: red;
+      display: none;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Palo Sebo: Reach the Summit!</h1>
+  <div id="gameArea">
+    <div id="pole"></div>
+    <div id="climber"></div>
+    <div id="towel"></div>
+  </div>
+  <button onclick="climbPole()">Climb!</button>
+
+  <script>
+    const climber = document.getElementById('climber');
+    const towel = document.getElementById('towel');
+    let position = 0;
+    let climbing = false;
+
+    function climbPole() {
+      if (climbing) return;
+      climbing = true;
+      const interval = setInterval(() => {
+        if (position >= 470) {
+          clearInterval(interval);
+          towel.style.display = 'block';
+          alert("You reached the summit and placed the red towel!");
+          climbing = false;
+        } else {
+          position += 5;
+          climber.style.bottom = position + 'px';
+        }
+      }, 100);
+    }
+  </script>
+
+</body>
+</html>
